@@ -1,0 +1,29 @@
+{% extends "invApp/layout.html" %} {% block title %} Product Form {% endblock %}
+{% block content %}
+<h1 class="text-center">Product Form</h1>
+
+{% if form.errors %}
+<div class="alert alert-danger" role="alert">
+  <strong>Error!</strong> Please correct the following errors:
+  <ul class="mb-0 mt-2">
+    {% for field in form %}
+    {% if field.errors %}
+    {% for error in field.errors %}
+    <li><strong>{{ field.label }}:</strong> {{ error }}</li>
+    {% endfor %}
+    {% endif %}
+    {% endfor %}
+    {% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+    <li>{{ error }}</li>
+    {% endfor %}
+    {% endif %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="POST" class="jumbotron0">
+  {% csrf_token %} {{ form }}
+  <button type="submit" class="btn btn-success btn-block">Save Product</button>
+</form>
+{% endblock %}
